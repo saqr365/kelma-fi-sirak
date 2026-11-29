@@ -244,6 +244,8 @@ html,body{overscroll-behavior-y:contain}
 :root{--onac:#fff7e0}
 [data-theme="dark"]{--onac:#1d1405}
 .chip:disabled{opacity:.55;cursor:not-allowed}
+.toast{bottom:auto;top:calc(78px + env(safe-area-inset-top,0px));transform:translateY(-12px);z-index:80}
+.toast.show{transform:none}
 </style>
 </head>
 <body>
@@ -351,7 +353,6 @@ html,body{overscroll-behavior-y:contain}
         <p class="acc-foot">© 2026 كلمة في سرك · جميع الحقوق محفوظة<br><a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></p>
       </div>
     </section>
-    <div class="toast" id="toast" role="status"></div>
   </div>
     <div class="fabw" id="fabw" hidden><button type="button" class="fab" id="fab"><svg class="ic"><use href="#i-plus"/></svg>لينك جديد</button></div>
     <nav class="bn" id="bn">
@@ -365,6 +366,7 @@ html,body{overscroll-behavior-y:contain}
   <footer class="footer">© 2026 كلمة في سرك · جميع الحقوق محفوظة<br><a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></footer>
 </div>
 
+<div class="toast" id="toast" role="status"></div>
 <div class="ptr" id="ptr" aria-hidden="true"><svg class="ic"><use href="#i-ankh"/></svg></div>
 <div class="mdl" id="mdl" role="dialog" aria-modal="true" hidden><div class="mbox"><h3 id="mT"></h3><p id="mP"></p><input class="minp" id="mI" autocomplete="off" hidden /><div class="mrow" id="mR"></div></div></div>
 <script>
