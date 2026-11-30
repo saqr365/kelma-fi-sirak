@@ -651,7 +651,7 @@ function drawLinks(){
   const box=$("linksBox");box.replaceChildren();
   S.links.forEach((l,ix)=>{
     const url=base+"?l="+l.code,n=S.msgs.filter((m)=>m.link_id===l.id&&!m.read).length;
-    const card=h("div","lk"+(anim?" in":"")),head=h("div","lh"),nm=h("span",null,l.name);card.style.setProperty("--i",Math.min(idx,8));
+    const card=h("div","lk"+(anim?" in":"")),head=h("div","lh"),nm=h("span",null,l.name);card.style.setProperty("--i",Math.min(ix,8));
     card.style.setProperty("--c",col(l.id));card.style.setProperty("--i",ix);
     if(!l.active)nm.appendChild(h("span","off"," · متوقف"));
     const nw=h("span","nw");nw.appendChild(nm);
