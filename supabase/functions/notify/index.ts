@@ -45,25 +45,26 @@ Deno.serve(async (req) => {
   if (!link) return new Response("no link");
   const { data: pref } = await sb.from("user_prefs").select("notify").eq("owner", link.owner).maybeSingle();
   const mode = pref?.notify ?? "push";
-  const tasks: Promise<unknown>[] = [];
   console.log("notify mode", mode);
 
+  let pushed = 0;
   if (mode === "push" || mode === "both") {
     const { data: subs } = await sb.from("push_subscriptions").select("id,endpoint,p256dh,auth").eq("owner", link.owner);
     const body = JSON.stringify({ title: "كلمة في سرك", body: "وصلتك كلمة جديدة", url: "./" });
-    for (const s of subs ?? []) {
-      tasks.push((async () => {
-        try {
-          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, { TTL: 86400 });
-        } catch (e) {
-          const code = (e as { statusCode?: number })?.statusCode;
-          if (code === 404 || code === 410) await sb.from("push_subscriptions").delete().eq("id", s.id);
-        }
-      })());
-    }
+    await Promise.all((subs ?? []).map(async (s) => {
+      try {
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, { TTL: 86400 });
+        pushed++;
+      } catch (e) {
+        const code = (e as { statusCode?: number })?.statusCode;
+        if (code === 404 || code === 410) await sb.from("push_subscriptions").delete().eq("id", s.id);
+      }
+    }));
   }
-  if (mode === "email" || mode === "both") {
-    tasks.push((async () => {
+  const fallback = mode === "push" && pushed === 0;
+  if (mode === "email" || mode === "both" || fallback) {
+    if (fallback) console.log("no working app subscription, falling back to email");
+    try {
       const { data, error } = await sb.auth.admin.getUserById(link.owner);
       const email = data?.user?.email;
       console.log("email lookup", { found: !!email, error: error?.message });
@@ -71,8 +72,9 @@ Deno.serve(async (req) => {
         await sendEmail(email, link.name, msg);
         console.log("email sent");
       }
-    })().catch((e) => console.error("email failed", String(e))));
+    } catch (e) {
+      console.error("email failed", String(e));
+    }
   }
-  await Promise.all(tasks);
   return new Response("ok");
 });

@@ -7,7 +7,7 @@
 if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
 document.documentElement.setAttribute("data-theme",t);})();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 <title>كلمة في سرك — رسالة مجهولة</title>
 <meta name="theme-color" content="#ecd9a8" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -252,6 +252,57 @@ html,body{overscroll-behavior-y:contain}
 .toast.err{border-color:var(--danger);outline-color:var(--danger)}
 .toast.err .ti{color:var(--danger);border-color:var(--danger)}
 .toast.show{transform:none}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes paneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes boxIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes sentGlow{0%{box-shadow:0 0 0 0 rgba(212,166,58,.7)}60%{box-shadow:0 0 0 10px rgba(212,166,58,0)}100%{box-shadow:0 0 0 0 rgba(212,166,58,0)}}
+@keyframes heroPop{0%{transform:scale(.9);opacity:.4}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+#vDash .pane:not([hidden]){animation:paneIn .35s ease both}
+.anim .lk,.anim .bb{animation:up .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i,0),9) * 55ms)}
+.mdl:not([hidden]){animation:fadeIn .22s ease both}
+.mdl:not([hidden]) .mbox{animation:boxIn .32s cubic-bezier(.2,.9,.3,1.1) both}
+.status-box.show{animation:up .35s ease both}
+.composer.sent{animation:sentGlow 1s ease-out}
+#vSend:not([hidden]) .hero{animation:up .5s .05s cubic-bezier(.2,.7,.2,1) both}
+#vSend:not([hidden]) .composer{animation:up .5s .14s cubic-bezier(.2,.7,.2,1) both}
+#vSend:not([hidden]) .rail .chip{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+#vSend:not([hidden]) .rail .chip:nth-child(1){animation-delay:.26s}
+#vSend:not([hidden]) .rail .chip:nth-child(2){animation-delay:.32s}
+#vSend:not([hidden]) .rail .chip:nth-child(3){animation-delay:.38s}
+#vSend:not([hidden]) .fbar{animation:up .5s .3s cubic-bezier(.2,.7,.2,1) both}
+#vSend:not([hidden]) .hd,#vDash:not([hidden]) .hd{animation:fadeIn .5s ease both}
+#vDash:not([hidden]) .bn{animation:up .5s .1s cubic-bezier(.2,.7,.2,1) both}
+#vHome:not([hidden]) .medal{animation:heroPop .7s .1s cubic-bezier(.2,.8,.3,1.2) both}
+.chip,.submit-btn,.theme-btn,.fab,.voice-btn,.bn button,.seg button{transition:transform .14s ease,background-color .2s ease,color .2s ease,opacity .2s ease,box-shadow .2s ease}
+.chip:active,.submit-btn:active,.theme-btn:active,.fab:active,.voice-btn:active,.bn button:active{transform:scale(.95)}
+.bn button .ic{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.bn button.on .ic{transform:translateY(-2px) scale(1.14)}
+.chip.dim{opacity:.6}
+.hero b{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes paneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes itemIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.card.view{animation:viewIn .45s cubic-bezier(.2,.7,.2,1) both}
+.pane:not([hidden]){animation:paneIn .3s ease both}
+.in{animation:itemIn .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+.mdl:not([hidden]){animation:fadeIn .2s ease both}
+.mdl:not([hidden]) .mbox{animation:popIn .26s cubic-bezier(.2,.9,.3,1.2) both}
+.fabw:not([hidden]){animation:popIn .3s cubic-bezier(.2,.9,.3,1.2) backwards}
+#vSend .hero{animation:itemIn .45s ease .08s backwards}
+#vSend .composer{animation:itemIn .45s ease .16s backwards}
+#vSend .rail{animation:itemIn .45s ease .24s backwards}
+.fbar{animation:popIn .4s cubic-bezier(.2,.9,.3,1.2) .3s backwards}
+.chip,.theme-btn,.voice-btn,.submit-btn,.fab,.seg button,.bn button{transition:transform .14s ease,background-color .25s,color .25s,filter .2s,opacity .2s}
+.chip:active,.theme-btn:active,.voice-btn:active,.submit-btn:active:not(:disabled),.fab:active,.seg button:active,.bn button:active{transform:scale(.96)}
+.bn button .ic{transition:transform .28s cubic-bezier(.2,.9,.3,1.3)}
+.bn button.on .ic{transform:translateY(-2px) scale(1.14)}
+#pushBtn.dim{opacity:.6}
+.submit-btn.dim{filter:saturate(.55) brightness(.96);opacity:.85}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -310,7 +361,7 @@ html,body{overscroll-behavior-y:contain}
       <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
       <a class="mk" href="./">عايز لينك خاص بيك؟ اعمله من هنا</a>
     </div>
-    <div class="fbar"><button type="submit" form="secretForm" class="submit-btn" id="submitBtn"><svg class="ic"><use href="#i-send"/></svg><span id="submitText">ابعت كلمتك</span></button></div>
+    <div class="fbar"><button type="submit" form="secretForm" class="submit-btn dim" id="submitBtn"><svg class="ic"><use href="#i-send"/></svg><span id="submitText">ابعت كلمتك</span></button></div>
   </main>
 
   <main class="card view" id="vHome" hidden>
@@ -417,10 +468,10 @@ if(systemDark){
 
 function updateCounter(){
   const n=messageInput.value.length;
-  charCounter.textContent=n+" / 1000";
+  charCounter.textContent=n+" / 1000";submitBtn.classList.toggle("dim",!messageInput.value.trim());
   charCounter.classList.toggle("warn",n>=900);
 }
-function showStatus(type,msg){statusBox.textContent=msg;statusBox.className="status-box show "+type;}
+function showStatus(type,msg){statusBox.textContent=msg;statusBox.className="status-box show "+type;try{statusBox.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(_){}}
 function hideStatus(){statusBox.className="status-box";statusBox.textContent="";}
 
 messageInput.addEventListener("input",()=>{
@@ -527,51 +578,56 @@ function ask(title,text,opts,inp){return new Promise((res)=>{
 function closeAsk(){const m=$("mdl");if(m._res){const r=m._res;m._res=null;m.hidden=true;r(null);}}
 async function confirmX(title,text,ok,danger){return (await ask(title,text,[{label:ok,v:true,cls:danger?"danger":"pri"},{label:"إلغاء",v:false}]))===true;}
 async function promptX(title,text,value,ph){const v=await ask(title,text,[{label:"تمام",v:true,cls:"pri"},{label:"إلغاء",v:false}],{value:value||"",placeholder:ph||"",max:60});return typeof v==="string"?v:null;}
-function toast(m){const t=$("toast");$("toastTxt").textContent=m;t.classList.toggle("err",/تعذر|لازم|ثبّت|مش مدعوم|لسه متضبطتش/.test(m));t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800);}
+function toast(m){const t=$("toast");$("toastTxt").textContent=m;t.classList.toggle("err",/تعذر|لازم|ثبّت|سطّب|مش مدعوم|لسه متضبطتش|حدث خطأ|اللينك ده مش|اتبعتت رسائل|اكتب رسالتك/.test(m));t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800);}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("اتنسخ اللينك");}catch(_){await ask("انسخ اللينك","حدّد الرابط وانسخه.",[{label:"تمام",v:true,cls:"pri"}],{value:t,dir:"ltr",max:300});}}
 
+const say=(type,msg)=>{showStatus(type,msg);toast(msg);statusBox.scrollIntoView({behavior:"smooth",block:"nearest"});};
 form.addEventListener("submit",async(e)=>{
   e.preventDefault();hideStatus();
   const text=messageInput.value.trim();
-  if(!text){showStatus("error","اكتب رسالتك الأول قبل الإرسال.");return;}
-  if(form.botcheck&&form.botcheck.checked){showStatus("success","تم إرسال رسالتك بنجاح، شكرًا لصراحتك.");messageInput.value="";updateCounter();return;}
-  if(!sb){showStatus("error","الموقع لسه متربطش بقاعدة البيانات.");return;}
+  if(!text){say("error","اكتب رسالتك الأول قبل الإرسال.");return;}
+  if(form.botcheck&&form.botcheck.checked){say("success","تم إرسال رسالتك بنجاح، شكرًا لصراحتك.");messageInput.value="";updateCounter();return;}
+  if(!sb){say("error","الموقع لسه متربطش بقاعدة البيانات.");return;}
   submitBtn.disabled=true;submitText.textContent="بتتبعت...";
   try{
     const {error}=await sb.rpc("send_message",{p_code:code,p_body:text});
-    if(!error){showStatus("success","تم إرسال رسالتك بنجاح، شكرًا لصراحتك.");messageInput.value="";updateCounter();}
-    else if(/not_found/.test(error.message)){showStatus("error","اللينك ده مش شغال حاليًا.");}
-    else if(/rate_limited/.test(error.message)){showStatus("error","اتبعتت رسائل كتير للينك ده، جرّب بعد شوية.");}
-    else{showStatus("error","تعذر إرسال الرسالة، حاول مرة أخرى.");}
-  }catch(_){showStatus("error","حدث خطأ في الاتصال، تحقق من الإنترنت وحاول مجددًا.");}
+    if(!error){say("success","تم إرسال رسالتك بنجاح، شكرًا لصراحتك.");messageInput.value="";updateCounter();const cp=document.querySelector("#vSend .composer");cp.classList.add("sent");setTimeout(()=>cp.classList.remove("sent"),1100);}
+    else if(/not_found/.test(error.message)){say("error","اللينك ده مش شغال حاليًا.");}
+    else if(/rate_limited/.test(error.message)){say("error","اتبعتت رسائل كتير للينك ده، جرّب بعد شوية.");}
+    else{say("error","تعذر إرسال الرسالة، حاول مرة أخرى.");}
+  }catch(_){say("error","حدث خطأ في الاتصال، تحقق من الإنترنت وحاول مجددًا.");}
   finally{submitBtn.disabled=false;submitText.textContent="ابعت كلمتك";}
 });
 
 const S={links:[],msgs:[],f:"all"};
+let anim=true;
 const PAL=["#2f6bc2","#d4a63a","#c4513d","#2f8f6b","#8a4fb0"];
 const col=(id)=>PAL[Math.max(0,S.links.findIndex((l)=>l.id===id))%PAL.length];
 const rtf=new Intl.RelativeTimeFormat("ar",{numeric:"auto"});
 function ago(d){const x=(new Date(d)-Date.now())/1000,a=Math.abs(x);if(a<60)return "الآن";if(a<3600)return rtf.format(Math.round(x/60),"minute");if(a<86400)return rtf.format(Math.round(x/3600),"hour");return rtf.format(Math.round(x/86400),"day");}
-function tab(p){["pm","pl","pa"].forEach((x)=>{$(x).hidden=x!==p;});document.querySelectorAll("#bn button").forEach((b)=>b.classList.toggle("on",b.dataset.p===p));$("fabw").hidden=p!=="pl";}
+function pop(el){if(!el)return;el.classList.remove("anim");void el.offsetWidth;el.classList.add("anim");clearTimeout(el._a);el._a=setTimeout(()=>el.classList.remove("anim"),1000);}
+function tab(p){["pm","pl","pa"].forEach((x)=>{$(x).hidden=x!==p;});document.querySelectorAll("#bn button").forEach((b)=>b.classList.toggle("on",b.dataset.p===p));$("fabw").hidden=p!=="pl";pop(p==="pm"?$("msgBox"):p==="pl"?$("linksBox"):$("pa"));}
 async function load(){
   let {data:ls,error}=await sb.from("links").select("*").order("created_at");
   if(error){toast("تعذر تحميل البيانات.");return;}
   if(!ls.length){await sb.from("links").insert({name:"لينكي"});({data:ls}=await sb.from("links").select("*").order("created_at"));}
   const {data:ms}=await sb.from("messages").select("id,link_id,body,read,created_at").order("created_at",{ascending:false}).limit(300);
   S.links=ls||[];S.msgs=ms||[];
+  if(!S.loaded){S.loaded=true;setTimeout(()=>{pop($("msgBox"));pop($("linksBox"));},30);}
   if(S.f!=="all"&&!S.links.some((l)=>l.id===S.f))S.f="all";
   draw();
 }
+function cntTo(n){const el=$("cnt"),from=parseInt(el.textContent)||0;if(from===n||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){el.textContent=n;return;}const t0=performance.now();const step=(t)=>{const k=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(n-from)*k);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
 function draw(){
   const un=S.msgs.filter((m)=>!m.read);
-  $("cnt").textContent=un.length;
+  cntTo(un.length);
   $("heroTxt").textContent=un.length?"من "+new Set(un.map((m)=>m.link_id)).size+" روابط · آخرها "+ago(un[0].created_at):"مفيش رسائل جديدة";
   $("readAll").hidden=!un.length;$("bnN").hidden=!un.length;$("bnN").textContent=un.length;
-  drawRail();drawMsgs();drawLinks();
+  drawRail();drawMsgs();drawLinks();anim=false;
 }
 function drawRail(){
   const r=$("rail");r.replaceChildren();
-  const mk=(id,label,c)=>{const b=btn(label,null,()=>{S.f=id;drawRail();drawMsgs();});if(c){const i=h("i");i.style.setProperty("--c",c);b.prepend(i);}if(S.f===id)b.classList.add("on");r.appendChild(b);};
+  const mk=(id,label,c)=>{const b=btn(label,null,()=>{S.f=id;drawRail();drawMsgs();pop($("msgBox"));});if(c){const i=h("i");i.style.setProperty("--c",c);b.prepend(i);}if(S.f===id)b.classList.add("on");r.appendChild(b);};
   mk("all","الكل");S.links.forEach((l)=>mk(l.id,l.name,col(l.id)));
 }
 function drawMsgs(){
@@ -579,8 +635,8 @@ function drawMsgs(){
   const list=S.msgs.filter((m)=>S.f==="all"||m.link_id===S.f);
   if(!list.length){box.appendChild(h("div","empty","لسه مفيش رسائل. شارك لينكك وهتوصلك هنا."));return;}
   const names={};S.links.forEach((l)=>{names[l.id]=l.name;});
-  list.forEach((m)=>{
-    const d=h("div","bb"+(m.read?"":" new"));d.appendChild(h("p",null,m.body));
+  list.forEach((m,ix)=>{
+    const d=h("div","bb"+(m.read?"":" new"));d.style.setProperty("--i",ix);d.appendChild(h("p",null,m.body));
     const mt=h("div","meta"),tg=h("span","tag"),dot=h("i");
     dot.style.setProperty("--c",col(m.link_id));tg.appendChild(dot);tg.appendChild(document.createTextNode(names[m.link_id]||""));
     const r=h("span",null,ago(m.created_at)+" "),del=h("button","ib");
@@ -593,10 +649,10 @@ function drawMsgs(){
 }
 function drawLinks(){
   const box=$("linksBox");box.replaceChildren();
-  S.links.forEach((l)=>{
+  S.links.forEach((l,ix)=>{
     const url=base+"?l="+l.code,n=S.msgs.filter((m)=>m.link_id===l.id&&!m.read).length;
-    const card=h("div","lk"),head=h("div","lh"),nm=h("span",null,l.name);
-    card.style.setProperty("--c",col(l.id));
+    const card=h("div","lk"+(anim?" in":"")),head=h("div","lh"),nm=h("span",null,l.name);card.style.setProperty("--i",Math.min(idx,8));
+    card.style.setProperty("--c",col(l.id));card.style.setProperty("--i",ix);
     if(!l.active)nm.appendChild(h("span","off"," · متوقف"));
     const nw=h("span","nw");nw.appendChild(nm);
     nw.appendChild(ibtn("تعديل الاسم","i-edit",async()=>{const v=await promptX("تعديل اسم اللينك","اكتب الاسم الجديد للينك.",l.name,"اسم اللينك");if(v&&v.trim()&&v.trim()!==l.name){await sb.from("links").update({name:v.trim().slice(0,40)}).eq("id",l.id);load();}},"ib ren"));
@@ -626,13 +682,18 @@ document.querySelectorAll("#bn button").forEach((b)=>b.addEventListener("click",
 $("readAll").addEventListener("click",async()=>{let q=sb.from("messages").update({read:true}).eq("read",false);if(S.f!=="all")q=q.eq("link_id",S.f);await q;toast("تمام");load();});
 $("dashTheme").addEventListener("click",()=>themeToggle.click());
 function isApp(){return ["standalone","minimal-ui","fullscreen","window-controls-overlay"].some((m)=>window.matchMedia&&matchMedia("(display-mode: "+m+")").matches)||navigator.standalone===true;}
+let pushOn=false;
 let nMode="push";
 function drawN(){document.querySelectorAll("#ntfSeg button").forEach((b)=>b.classList.toggle("on",b.dataset.v===nMode));
   const mail=$("accMail").textContent;
-  let hh=nMode==="push"?"هتوصلك إشعارات على التطبيق (فعّل زر الإشعارات اللي تحت).":nMode==="email"?"هتوصلك رسالة على "+mail+" مع كل كلمة جديدة.":"هتوصلك إشعارات على التطبيق ورسالة على "+mail+".";if(nMode!=="email"&&!isApp())hh+=" ثبّت التطبيق الأول عشان تتفعّل إشعارات التطبيق.";$("ntfHint").textContent=hh;}
+  let hh;
+  if(nMode==="email")hh="هتوصلك رسالة على "+mail+" مع كل كلمة جديدة.";
+  else if(pushOn)hh=nMode==="push"?"هتوصلك إشعارات على التطبيق.":"هتوصلك إشعارات على التطبيق ورسالة على "+mail+".";
+  else hh=nMode==="push"?"إشعارات التطبيق مش مفعّلة على الجهاز ده، فهتوصلك على الإيميل ("+mail+") لحد ما تثبّت التطبيق وتفعّلها.":"الإيميل شغال على "+mail+"، وإشعارات التطبيق هتبدأ لما تثبّت التطبيق وتفعّلها.";
+  $("ntfHint").textContent=hh;}
 async function loadN(){const {data}=await sb.from("user_prefs").select("notify").maybeSingle();nMode=(data&&data.notify)||"push";drawN();}
 document.querySelectorAll("#ntfSeg button").forEach((b)=>b.addEventListener("click",async()=>{
-  const v=b.dataset.v;if(v===nMode)return;if((v==="push"||v==="both")&&!isApp()){toast("ثبّت التطبيق على موبايلك الأول عشان تستقبل إشعارات التطبيق.");return;}const prev=nMode;nMode=v;drawN();
+  const v=b.dataset.v;if(v===nMode)return;if((v==="push"||v==="both")&&!isApp()){toast("سطّب التطبيق الأول عشان تستقبل إشعارات التطبيق.");return;}const prev=nMode;nMode=v;drawN();
   const {error}=await sb.from("user_prefs").upsert({notify:v},{onConflict:"owner"});
   if(error){nMode=prev;drawN();toast("تعذر حفظ الاختيار.");return;}
   toast("اتحفظ الاختيار");}));
@@ -659,9 +720,10 @@ async function pushState(){
   const b=$("pushBtn");
   if(!("serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window)){b.textContent="الإشعارات مش مدعومة هنا";b.disabled=true;return;}
   const reg=await navigator.serviceWorker.getRegistration();
-  const sub=reg?await reg.pushManager.getSubscription():null;
+  let sub=reg?await reg.pushManager.getSubscription():null;
+  if(sub&&!isApp()&&navigator.getInstalledRelatedApps){try{const r=await navigator.getInstalledRelatedApps();if(!r.length){await sb.from("push_subscriptions").delete().eq("endpoint",sub.endpoint);await sub.unsubscribe();sub=null;toast("التطبيق اتحذف، فالإشعارات هتوصلك على الإيميل.");}}catch(_){}}
   const on=!!sub&&Notification.permission==="granted";
-  b.dataset.on=on?"1":"";const ok=on||isApp();b.disabled=!ok;b.textContent=on?"إيقاف الإشعارات":(ok?"فعّل الإشعارات":"ثبّت التطبيق الأول لتفعيل الإشعارات");
+  pushOn=on;b.dataset.on=on?"1":"";b.disabled=false;b.classList.toggle("dim",!(on||isApp()));b.textContent=on?"إيقاف الإشعارات":"فعّل الإشعارات";drawN();
 }
 $("pushBtn").addEventListener("click",async()=>{
   const b=$("pushBtn");
@@ -672,7 +734,7 @@ $("pushBtn").addEventListener("click",async()=>{
       if(sub){await sb.from("push_subscriptions").delete().eq("endpoint",sub.endpoint);await sub.unsubscribe();}
       toast("اتوقفت الإشعارات");
     }else{
-      if(!isApp()){toast("ثبّت التطبيق على موبايلك الأول عشان تفعّل الإشعارات.");return;}
+      if(!isApp()){toast("سطّب التطبيق الأول عشان تفعّل الإشعارات.");return;}
       if(!VAPID){toast("الإشعارات لسه متضبطتش.");return;}
       if(await Notification.requestPermission()!=="granted"){toast("لازم توافق على إذن الإشعارات.");return;}
       const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
