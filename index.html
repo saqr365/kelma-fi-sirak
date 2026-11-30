@@ -303,6 +303,8 @@ html,body{overscroll-behavior-y:contain}
 #pushBtn.dim{opacity:.6}
 .submit-btn.dim{filter:saturate(.55) brightness(.96);opacity:.85}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+.ntf .chip{display:flex;justify-content:center;margin:0 auto}
+#pushBtn.dim{opacity:.6}
 </style>
 </head>
 <body>
@@ -405,7 +407,9 @@ html,body{overscroll-behavior-y:contain}
         <div class="ntf"><div class="ntf-t">طريقة استقبال الإشعارات</div>
           <div class="seg" id="ntfSeg"><button type="button" data-v="push">التطبيق</button><button type="button" data-v="email">الإيميل</button><button type="button" data-v="both">الاتنين</button></div>
           <p class="hint" id="ntfHint"></p></div>
-        <button type="button" class="chip" id="pushBtn">فعّل الإشعارات</button>
+        <div class="ntf"><div class="ntf-t">إشعارات التطبيق على الجهاز ده</div>
+          <button type="button" class="chip" id="pushBtn">فعّل إشعارات التطبيق</button>
+          <p class="hint" id="pushHint"></p></div>
         <button type="button" class="chip" id="outBtn"><svg class="ic"><use href="#i-out"/></svg>تسجيل الخروج</button>
         <p class="acc-foot">© 2026 كلمة في سرك · جميع الحقوق محفوظة<br><a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></p>
       </div>
@@ -718,12 +722,13 @@ const VAPID=C.vapid||"";
 function u8(x){const p="=".repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,(c)=>c.charCodeAt(0));}
 async function pushState(){
   const b=$("pushBtn");
-  if(!("serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window)){b.textContent="الإشعارات مش مدعومة هنا";b.disabled=true;return;}
+  if(!("serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window)){b.textContent="إشعارات التطبيق مش مدعومة هنا";b.disabled=true;return;}
   const reg=await navigator.serviceWorker.getRegistration();
   let sub=reg?await reg.pushManager.getSubscription():null;
   if(sub&&!isApp()&&navigator.getInstalledRelatedApps){try{const r=await navigator.getInstalledRelatedApps();if(!r.length){await sb.from("push_subscriptions").delete().eq("endpoint",sub.endpoint);await sub.unsubscribe();sub=null;toast("التطبيق اتحذف، فالإشعارات هتوصلك على الإيميل.");}}catch(_){}}
   const on=!!sub&&Notification.permission==="granted";
-  pushOn=on;b.dataset.on=on?"1":"";b.disabled=false;b.classList.toggle("dim",!(on||isApp()));b.textContent=on?"إيقاف الإشعارات":"فعّل الإشعارات";drawN();
+  pushOn=on;b.dataset.on=on?"1":"";b.disabled=false;b.classList.toggle("dim",!(on||isApp()));b.textContent=on?"إيقاف إشعارات التطبيق":"فعّل إشعارات التطبيق";
+  $("pushHint").textContent=on?"مفعّلة على الجهاز ده ✓ هيجيلك إشعار على الموبايل مع كل كلمة جديدة.":isApp()?"مش مفعّلة. اضغط الزر عشان يجيلك إشعار على الموبايل مع كل كلمة جديدة.":"محتاجة تثبيت التطبيق على موبايلك الأول. وده منفصل عن الإيميل.";drawN();
 }
 $("pushBtn").addEventListener("click",async()=>{
   const b=$("pushBtn");
@@ -732,16 +737,16 @@ $("pushBtn").addEventListener("click",async()=>{
     if(b.dataset.on){
       const sub=await reg.pushManager.getSubscription();
       if(sub){await sb.from("push_subscriptions").delete().eq("endpoint",sub.endpoint);await sub.unsubscribe();}
-      toast("اتوقفت الإشعارات");
+      toast("اتوقفت إشعارات التطبيق");
     }else{
-      if(!isApp()){toast("سطّب التطبيق الأول عشان تفعّل الإشعارات.");return;}
+      if(!isApp()){toast("سطّب التطبيق الأول عشان تفعّل إشعارات التطبيق.");return;}
       if(!VAPID){toast("الإشعارات لسه متضبطتش.");return;}
       if(await Notification.requestPermission()!=="granted"){toast("لازم توافق على إذن الإشعارات.");return;}
       const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
       const j=sub.toJSON();
       const {error}=await sb.from("push_subscriptions").upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:"endpoint"});
       if(error){toast("تعذر حفظ الاشتراك.");return;}
-      toast("الإشعارات شغالة");
+      toast("إشعارات التطبيق شغالة");
     }
   }catch(_){toast("تعذر ضبط الإشعارات.");}
   pushState();
