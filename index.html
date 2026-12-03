@@ -329,6 +329,7 @@ html,body{overscroll-behavior-y:contain}
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -407,7 +408,7 @@ html,body{overscroll-behavior-y:contain}
         <div class="ntf"><div class="ntf-t">طريقة استقبال الإشعارات</div>
           <div class="seg" id="ntfSeg"><button type="button" data-v="push">التطبيق</button><button type="button" data-v="email">الإيميل</button><button type="button" data-v="both">الاتنين</button></div>
           <p class="hint" id="ntfHint"></p></div>
-        <div class="ntf"><div class="ntf-t">إشعارات التطبيق على الجهاز ده</div>
+        <div class="ntf"><div class="ntf-t"><svg class="ic"><use href="#i-phone"/></svg> إشعارات التطبيق (على الموبايل ده)</div>
           <button type="button" class="chip" id="pushBtn">فعّل إشعارات التطبيق</button>
           <p class="hint" id="pushHint"></p></div>
         <button type="button" class="chip" id="outBtn"><svg class="ic"><use href="#i-out"/></svg>تسجيل الخروج</button>
@@ -691,7 +692,7 @@ let nMode="push";
 function drawN(){document.querySelectorAll("#ntfSeg button").forEach((b)=>b.classList.toggle("on",b.dataset.v===nMode));
   const mail=$("accMail").textContent;
   let hh;
-  if(nMode==="email")hh="هتوصلك رسالة على "+mail+" مع كل كلمة جديدة.";
+  if(nMode==="email")hh="هتوصلك رسالة على "+mail+" مع كل كلمة جديدة. الإيميل مش محتاج تفعيل.";
   else if(pushOn)hh=nMode==="push"?"هتوصلك إشعارات على التطبيق.":"هتوصلك إشعارات على التطبيق ورسالة على "+mail+".";
   else hh=nMode==="push"?"إشعارات التطبيق مش مفعّلة على الجهاز ده، فهتوصلك على الإيميل ("+mail+") لحد ما تثبّت التطبيق وتفعّلها.":"الإيميل شغال على "+mail+"، وإشعارات التطبيق هتبدأ لما تثبّت التطبيق وتفعّلها.";
   $("ntfHint").textContent=hh;}
