@@ -305,6 +305,9 @@ html,body{overscroll-behavior-y:contain}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 .ntf .chip{display:flex;justify-content:center;margin:0 auto}
 #pushBtn.dim{opacity:.6}
+#linksBox>.hint{font-size:12.5px;color:var(--mu);text-align:center;margin:6px 0 0}
+.fab .fcnt{background:rgba(58,36,16,.2);border-radius:999px;padding:1px 8px;font-size:12px;margin-inline-start:4px}
+.fab.dim{opacity:.6;filter:saturate(.6)}
 </style>
 </head>
 <body>
@@ -416,7 +419,7 @@ html,body{overscroll-behavior-y:contain}
       </div>
     </section>
   </div>
-    <div class="fabw" id="fabw" hidden><button type="button" class="fab" id="fab"><svg class="ic"><use href="#i-plus"/></svg>لينك جديد</button></div>
+    <div class="fabw" id="fabw" hidden><button type="button" class="fab" id="fab"><svg class="ic"><use href="#i-plus"/></svg>لينك جديد<span class="fcnt" id="fabCnt"></span></button></div>
     <nav class="bn" id="bn">
       <button type="button" class="on" data-p="pm"><svg class="ic"><use href="#i-mail"/></svg>الرسائل<span class="cnt2" id="bnN" hidden></span></button>
       <button type="button" data-p="pl"><svg class="ic"><use href="#i-link"/></svg>الروابط</button>
@@ -628,7 +631,7 @@ function draw(){
   cntTo(un.length);
   $("heroTxt").textContent=un.length?"من "+new Set(un.map((m)=>m.link_id)).size+" روابط · آخرها "+ago(un[0].created_at):"مفيش رسائل جديدة";
   $("readAll").hidden=!un.length;$("bnN").hidden=!un.length;$("bnN").textContent=un.length;
-  drawRail();drawMsgs();drawLinks();anim=false;
+  drawRail();drawMsgs();drawLinks();lim();anim=false;
 }
 function drawRail(){
   const r=$("rail");r.replaceChildren();
@@ -652,6 +655,9 @@ function drawMsgs(){
     box.appendChild(d);
   });
 }
+const MAX_LINKS=10,MAX_MSGS=500;
+function lim(){const n=S.links.length;$("fabCnt").textContent=n+" / "+MAX_LINKS;$("fab").classList.toggle("dim",n>=MAX_LINKS);
+  $("linksBox").appendChild(h("p","hint","الحد الأقصى "+MAX_LINKS+" روابط لكل حساب، وكل لينك بيحتفظ بآخر "+MAX_MSGS+" رسالة (الأقدم بيتمسح تلقائي)."));}
 function drawLinks(){
   const box=$("linksBox");box.replaceChildren();
   S.links.forEach((l,ix)=>{
@@ -753,9 +759,10 @@ $("pushBtn").addEventListener("click",async()=>{
   pushState();
 });
 $("fab").addEventListener("click",async()=>{
+  if(S.links.length>=MAX_LINKS){toast("وصلت للحد الأقصى ("+MAX_LINKS+" روابط). احذف لينك قديم الأول.");return;}
   const n=((await promptX("لينك جديد","اكتب اسم اللينك (مثلاً: الشغل، الأصحاب).","","اسم اللينك"))||"").trim();if(!n)return;
   const {error}=await sb.from("links").insert({name:n.slice(0,40)});
-  if(error){toast("تعذر إنشاء اللينك.");return;}
+  if(error){toast(/links_limit/.test(error.message)?"وصلت للحد الأقصى ("+MAX_LINKS+" روابط). احذف لينك قديم الأول.":"تعذر إنشاء اللينك.");return;}
   toast("اتعمل لينك جديد");tab("pl");load();
 });
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dashUser)load();});
