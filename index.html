@@ -308,6 +308,22 @@ html,body{overscroll-behavior-y:contain}
 #linksBox>.hint{font-size:12.5px;color:var(--mu);text-align:center;margin:6px 0 0}
 .fab .fcnt{background:rgba(58,36,16,.2);border-radius:999px;padding:1px 8px;font-size:12px;margin-inline-start:4px}
 .fab.dim{opacity:.6;filter:saturate(.6)}
+.strow{margin:10px 0;text-align:start}
+.sttop{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:4px}
+.stn{color:var(--mu);font-weight:500;font-variant-numeric:tabular-nums}
+.stbar{height:8px;border-radius:999px;background:var(--chip);overflow:hidden}
+.stbar i{display:block;height:100%;width:0;border-radius:999px;transition:width .7s ease}
+.stfull{display:block;color:var(--danger);font-size:12px;margin-top:3px}
+#stor .hint{text-align:center}
+#stBox{text-align:start}
+#stBox .ntf-t{text-align:center}
+.st-sum{font-weight:700;font-size:13.5px;text-align:center;margin-bottom:10px}
+.st-row{margin-bottom:9px}
+.st-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.st-n{color:var(--mu);font-variant-numeric:tabular-nums}
+.st-bar{height:8px;border-radius:999px;background:var(--chip);overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:999px;background:var(--c);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+#stBox .hint{text-align:center}
 </style>
 </head>
 <body>
@@ -414,6 +430,11 @@ html,body{overscroll-behavior-y:contain}
         <div class="ntf"><div class="ntf-t"><svg class="ic"><use href="#i-phone"/></svg> إشعارات التطبيق (على الموبايل ده)</div>
           <button type="button" class="chip" id="pushBtn">فعّل إشعارات التطبيق</button>
           <p class="hint" id="pushHint"></p></div>
+        <div class="ntf" id="stor"><div class="ntf-t"><svg class="ic"><use href="#i-mail"/></svg> الرسائل المخزّنة</div>
+          <p class="hint" id="storTotal"></p><div id="storList"></div>
+          <p class="hint">كل لينك بيحتفظ بآخر 500 رسالة. لما توصلك رسايل جديدة فوق الحد، الأقدم بتتمسح لوحدها، فاحتفظ بنسخة من أي رسالة مهمة قبل كده.</p></div>
+        <div class="ntf" id="stBox"><div class="ntf-t"><svg class="ic"><use href="#i-mail"/></svg> الرسائل المحفوظة</div>
+          <div id="stList"></div><p class="hint" id="stHint"></p></div>
         <button type="button" class="chip" id="outBtn"><svg class="ic"><use href="#i-out"/></svg>تسجيل الخروج</button>
         <p class="acc-foot">© 2026 كلمة في سرك · جميع الحقوق محفوظة<br><a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></p>
       </div>
@@ -614,16 +635,17 @@ const col=(id)=>PAL[Math.max(0,S.links.findIndex((l)=>l.id===id))%PAL.length];
 const rtf=new Intl.RelativeTimeFormat("ar",{numeric:"auto"});
 function ago(d){const x=(new Date(d)-Date.now())/1000,a=Math.abs(x);if(a<60)return "الآن";if(a<3600)return rtf.format(Math.round(x/60),"minute");if(a<86400)return rtf.format(Math.round(x/3600),"hour");return rtf.format(Math.round(x/86400),"day");}
 function pop(el){if(!el)return;el.classList.remove("anim");void el.offsetWidth;el.classList.add("anim");clearTimeout(el._a);el._a=setTimeout(()=>el.classList.remove("anim"),1000);}
-function tab(p){["pm","pl","pa"].forEach((x)=>{$(x).hidden=x!==p;});document.querySelectorAll("#bn button").forEach((b)=>b.classList.toggle("on",b.dataset.p===p));$("fabw").hidden=p!=="pl";pop(p==="pm"?$("msgBox"):p==="pl"?$("linksBox"):$("pa"));}
+function tab(p){if(p==="pa")updCounts();["pm","pl","pa"].forEach((x)=>{$(x).hidden=x!==p;});document.querySelectorAll("#bn button").forEach((b)=>b.classList.toggle("on",b.dataset.p===p));$("fabw").hidden=p!=="pl";pop(p==="pm"?$("msgBox"):p==="pl"?$("linksBox"):$("pa"));}
 async function load(){
   let {data:ls,error}=await sb.from("links").select("*").order("created_at");
   if(error){toast("تعذر تحميل البيانات.");return;}
   if(!ls.length){await sb.from("links").insert({name:"لينكي"});({data:ls}=await sb.from("links").select("*").order("created_at"));}
   const {data:ms}=await sb.from("messages").select("id,link_id,body,read,created_at").order("created_at",{ascending:false}).limit(300);
+  const {data:cs}=await sb.from("messages").select("link_id").limit(5000);S.cnt={};(cs||[]).forEach((x)=>{S.cnt[x.link_id]=(S.cnt[x.link_id]||0)+1;});
   S.links=ls||[];S.msgs=ms||[];
   if(!S.loaded){S.loaded=true;setTimeout(()=>{pop($("msgBox"));pop($("linksBox"));},30);}
   if(S.f!=="all"&&!S.links.some((l)=>l.id===S.f))S.f="all";
-  draw();
+  draw();if(!$("pa").hidden)updCounts();
 }
 function cntTo(n){const el=$("cnt"),from=parseInt(el.textContent)||0;if(from===n||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){el.textContent=n;return;}const t0=performance.now();const step=(t)=>{const k=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(n-from)*k);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
 function draw(){
@@ -631,7 +653,7 @@ function draw(){
   cntTo(un.length);
   $("heroTxt").textContent=un.length?"من "+new Set(un.map((m)=>m.link_id)).size+" روابط · آخرها "+ago(un[0].created_at):"مفيش رسائل جديدة";
   $("readAll").hidden=!un.length;$("bnN").hidden=!un.length;$("bnN").textContent=un.length;
-  drawRail();drawMsgs();drawLinks();lim();anim=false;
+  drawRail();drawMsgs();drawLinks();lim();drawStorage();anim=false;
 }
 function drawRail(){
   const r=$("rail");r.replaceChildren();
@@ -656,6 +678,28 @@ function drawMsgs(){
   });
 }
 const MAX_LINKS=10,MAX_MSGS=500;
+function drawStorage(){
+  const box=$("stList");box.replaceChildren();const cnt=S.cnt||{};let total=0,near=null;
+  S.links.forEach((l)=>{const n=cnt[l.id]||0;total+=n;if(n>=MAX_MSGS*0.9)near=near||l;
+    const row=h("div","st-row"),top=h("div","st-top"),bar=h("div","st-bar"),f=h("i");
+    top.appendChild(h("span",null,l.name));top.appendChild(h("span","st-n",n+" / "+MAX_MSGS));
+    f.style.width=Math.min(100,n/MAX_MSGS*100)+"%";f.style.setProperty("--c",n>=MAX_MSGS*0.9?"var(--danger)":col(l.id));
+    bar.appendChild(f);row.appendChild(top);row.appendChild(bar);box.appendChild(row);});
+  box.prepend(h("div","st-sum","إجمالي الرسائل المحفوظة: "+total+" · الروابط: "+S.links.length+" / "+MAX_LINKS));
+  $("stHint").textContent=(near?"لينك «"+near.name+"» قرّب يمتلئ. ":"")+"كل لينك بيحتفظ بآخر "+MAX_MSGS+" رسالة. لما توصل رسالة جديدة بعد ما يمتلئ، بتتمسح أقدم رسالة تلقائي، ومش محتاج تعمل حاجة.";}
+async function updCounts(){
+  const el=$("storList");
+  const res=await Promise.all(S.links.map((l)=>sb.from("messages").select("id",{count:"exact",head:true}).eq("link_id",l.id)));
+  let total=0;el.replaceChildren();
+  S.links.forEach((l,i)=>{const n=(res[i]&&res[i].count)||0;total+=n;
+    const row=h("div","strow"),top=h("div","sttop"),bar=h("div","stbar"),fill=h("i");
+    top.appendChild(h("span",null,l.name));top.appendChild(h("span","stn",n+" / "+MAX_MSGS));
+    fill.style.width=Math.min(100,n/MAX_MSGS*100)+"%";fill.style.background=col(l.id);bar.appendChild(fill);
+    row.appendChild(top);row.appendChild(bar);
+    if(n>=MAX_MSGS)row.appendChild(h("small","stfull","الصندوق ممتلئ: أي رسالة جديدة بتمسح الأقدم."));
+    el.appendChild(row);});
+  $("storTotal").textContent="إجمالي الرسائل المخزّنة: "+total+" رسالة";
+}
 function lim(){const n=S.links.length;$("fabCnt").textContent=n+" / "+MAX_LINKS;$("fab").classList.toggle("dim",n>=MAX_LINKS);
   $("linksBox").appendChild(h("p","hint","الحد الأقصى "+MAX_LINKS+" روابط لكل حساب، وكل لينك بيحتفظ بآخر "+MAX_MSGS+" رسالة (الأقدم بيتمسح تلقائي)."));}
 function drawLinks(){
